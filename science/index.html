@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My science, your way · Dr Helen R. Horkan</title>
+<meta name="description" content="Dr Helen R. Horkan's research on stem cells, regeneration and cnidarian evolution, explained for kids, beginners, science fans, biologists and evo-devo specialists.">
+<meta name="theme-color" content="#0E0A0C">
+<link rel="canonical" href="https://horkanhr.github.io/science/">
+<meta property="og:title" content="My science, your way · Dr Helen R. Horkan">
+<meta property="og:description" content="Stem cells, regeneration and the evolution of animals, explained for kids, beginners, science fans, biologists and evo-devo specialists.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://horkanhr.github.io/science/">
+<meta property="og:site_name" content="Dr Helen R. Horkan">
+<meta property="og:image" content="https://horkanhr.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://horkanhr.github.io/assets/og-image.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230E0A0C'/><text x='16' y='23' font-family='Georgia' font-style='italic' font-size='20' fill='%23E79AA6' text-anchor='middle'>H</text></svg>">
+<!-- Intent: level-picker science explainer at horkanhr.github.io/science/, styled to match horkanhr.github.io (rose phosphor theme).
+     All words live in content.js. Images and the atlas viewer come from the site's shared /assets folder. -->
+<style>
+:root{
+  --didot:Didot,"Bodoni 72","Playfair Display",Georgia,serif;
+  --optima:Optima,"Gill Sans","Gill Sans MT","Helvetica Neue",Helvetica,sans-serif;
+  --georgia:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+  --round:"Avenir Next",Nunito,"Segoe UI",Helvetica,Arial,sans-serif;
+  --bg:#0E0A0C;--panel:#140F12;--card:#1A1216;--line:#2a1c22;
+  --text:#E9DFC9;--muted:#B8AC94;--faint:#7d7268;
+  --rose:#A83B50;--roseLt:#E79AA6;--roseTag:#C25468;--gold:#C2A24A;--goldLt:#DFC684;
+  --roseGlow:rgba(168,59,80,.7);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--georgia);font-size:17px;line-height:1.65;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+a{color:var(--roseLt);text-decoration:none;border-bottom:1px solid rgba(231,154,166,.3)}
+a:hover{color:var(--goldLt);border-bottom-color:var(--goldLt)}
+.wrap{max-width:min(1180px,92vw);margin:0 auto;padding:0 24px}
+@media (min-width:1500px){html{zoom:1.1}}
+@media (min-width:1800px){html{zoom:1.25}}
+.tag{font-family:var(--optima);text-transform:uppercase;letter-spacing:3px;font-size:11px;color:var(--roseTag);margin:0 0 12px}
+h1,h2,h3{font-family:var(--didot);font-style:italic;font-weight:400;margin:0}
+h1 em,h2 em{color:var(--roseLt);text-shadow:0 0 14px var(--roseGlow)}
+
+/* Top bar */
+.top{border-bottom:1px solid #22171c}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-family:var(--mono);font-size:13px}
+.top a{border:0;color:var(--goldLt)} .top span{color:var(--faint)}
+
+/* Hero + picker */
+.hero{padding:64px 0 28px;text-align:center}
+.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05}
+.hero p{color:var(--muted);max-width:640px;margin:16px auto 0;font-size:18px}
+.picker{position:sticky;top:0;z-index:10;padding:14px 0;background:rgba(14,10,12,.9);backdrop-filter:blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+.picker.stuck{border-bottom-color:#22171c}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.levels button{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px 12px;cursor:pointer;text-align:left;
+  transition:border-color .2s,transform .2s,box-shadow .2s}
+.levels button:hover{border-color:var(--rose);transform:translateY(-2px)}
+.levels button[aria-pressed="true"]{border-color:var(--roseLt);box-shadow:0 0 0 1px var(--roseLt),0 8px 28px rgba(168,59,80,.35)}
+.levels b{display:block;font-family:var(--didot);font-style:italic;font-weight:400;font-size:21px;line-height:1.15}
+.levels small{display:block;font-family:var(--optima);font-size:12.5px;color:var(--muted);margin-top:3px}
+.levels .meter{display:flex;gap:4px;margin-bottom:9px}
+.levels .meter i{width:16px;height:4px;border-radius:2px;background:#3a2830}
+.levels .meter i.on{background:var(--roseLt)}
+.levels button[aria-pressed="true"] .meter i.on{background:var(--goldLt)}
+.picker.stuck .levels button{padding:8px 10px} .picker.stuck .levels small{display:none} .picker.stuck .levels b{font-size:17px}
+@media (max-width:820px){.levels{grid-template-columns:repeat(2,1fr)} .levels button:last-child{grid-column:span 2}}
+
+.prompt{text-align:center;color:var(--faint);font-family:var(--mono);font-size:13px;padding:40px 0 90px}
+
+/* Story */
+#story{display:none} #story.show{display:block}
+section{padding:56px 0;border-top:1px solid #1e1418}
+section:first-child{border-top:0}
+.fade{animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.split.rev{grid-template-columns:1fr 1.05fr}
+@media (max-width:860px){.split,.split.rev{grid-template-columns:1fr}}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:16px}
+.body p{margin:0 0 14px;color:var(--text)}
+.body p.muted{color:var(--muted)}
+
+/* Blurb */
+.blurb{display:grid;grid-template-columns:240px 1fr;gap:40px;align-items:center}
+.blurb img{width:240px;height:240px;object-fit:cover;object-position:50% 20%;border-radius:50%;box-shadow:0 0 0 3px var(--rose),0 0 40px rgba(168,59,80,.5)}
+.blurb h2{font-size:clamp(32px,5vw,46px)}
+.blurb p{font-size:19px;line-height:1.7;margin:0}
+.blurb p b{color:var(--goldLt);font-weight:400}
+@media (max-width:760px){.blurb{grid-template-columns:1fr;justify-items:center;text-align:center}}
+
+/* Figures */
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.fig canvas{width:100%;display:block}
+.fig .cap{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:8px}
+#tree{width:100%;height:auto;display:block}
+#tree .br{fill:none;stroke:#5b4049;stroke-width:2.2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+#tree .br.hi{stroke:var(--roseLt);stroke-width:3;filter:drop-shadow(0 0 5px rgba(231,154,166,.7))}
+#tree.go .br{stroke-dashoffset:0}
+#tree text{font-family:var(--optima);fill:var(--muted);font-size:19px;opacity:0;transition:opacity .8s ease 1.2s}
+#tree text.hi{fill:var(--roseLt);font-size:22px}
+#tree text.sm{font-size:14px;fill:var(--faint)}
+#tree text.it{font-style:italic}
+#tree text.gold{fill:var(--goldLt);font-family:var(--mono);font-size:13px}
+#tree.go text{opacity:1}
+#tree .node{fill:var(--gold);opacity:0;transition:opacity .5s ease 1s} #tree.go .node{opacity:1}
+
+/* Animals */
+.animals{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+@media (max-width:760px){.animals{grid-template-columns:1fr}}
+.animal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.animal h3{font-size:22px;color:var(--roseLt)}
+.animal .common{font-family:var(--optima);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:2px 0 10px}
+.animal p{margin:0;color:var(--text)}
+.micro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.micro img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:1px solid var(--line);filter:saturate(1.1)}
+.micro-cap{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:8px}
+
+/* Papers */
+.theme{margin-top:34px}
+.theme h3{font-size:25px;margin-bottom:14px;color:var(--text)}
+.theme h3 span{font-family:var(--mono);font-style:normal;font-size:12px;color:var(--faint);margin-left:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.card:hover{border-color:#4a2a34}
+.card .hd{font-family:var(--didot);font-style:italic;font-size:21px;line-height:1.25;color:var(--text)}
+.card .real{font-size:13px;color:var(--faint);font-style:italic}
+.card .lbl{font-family:var(--optima);font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;margin:4px 0 2px}
+.card .lbl.f{color:var(--roseTag)} .card .lbl.m{color:var(--gold)}
+.card p{margin:0;font-size:15.5px;line-height:1.6}
+.card .extra{font-size:14px;color:var(--muted);border-left:2px solid var(--rose);padding-left:10px}
+.card .foot{margin-top:auto;padding-top:10px;border-top:1px solid #241820;font-family:var(--mono);font-size:11.5px;color:var(--faint);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.pill{border:1px solid #3a2830;border-radius:10px;padding:1px 8px;color:var(--muted)}
+.pill.me{border-color:var(--gold);color:var(--goldLt)}
+.pill.st{border-color:var(--rose);color:var(--roseLt)}
+
+/* Atlas viewer (same ids as the main site so umap-viewer.js works unchanged) */
+.umap-wrap{position:relative;aspect-ratio:1/1;max-height:520px;margin:0 auto}
+#umap{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.umap-tip{position:absolute;display:none;pointer-events:none;font-family:var(--mono);font-size:12px;color:var(--text);background:rgba(14,10,12,.9);border:1px solid var(--rose);border-radius:6px;padding:3px 8px}
+.umap-hint{position:absolute;left:8px;bottom:6px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.umap-legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.umap-legend button{font-family:var(--mono);font-size:12px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 11px;cursor:pointer}
+.umap-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+
+/* Big picture */
+.big{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:b}
+.big li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--rose);border-radius:10px;padding:14px 18px 14px 56px;position:relative;counter-increment:b}
+.big li::before{content:counter(b,decimal-leading-zero);position:absolute;left:16px;top:14px;font-family:var(--mono);font-size:13px;color:var(--goldLt)}
+.big li b{color:var(--goldLt);font-weight:400}
+footer{padding:40px 0 60px;text-align:center;font-family:var(--mono);font-size:12.5px;color:var(--faint)}
+
+/* Kid mode: bigger, rounder, friendlier */
+body.lvl-kid .body p,body.lvl-kid .card p,body.lvl-kid .animal p,body.lvl-kid .big li{font-family:var(--round);font-size:18px}
+body.lvl-kid .blurb p{font-family:var(--round);font-size:21px}
+body.lvl-kid .card .hd{font-size:23px}
+body.lvl-kid .card{border-radius:22px}
+body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
+
+@media (prefers-reduced-motion:reduce){.fade{animation:none}#tree .br,#tree text,#tree .node{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap"><a href="../">← horkanhr.github.io</a><span>science for everyone</span></div></div>
+
+<header class="hero"><div class="wrap">
+  <p class="tag">Dr Helen R. Horkan · research explained</p>
+  <h1>My science, <em>your way</em></h1>
+  <p>Who are you? Pick one and I'll explain my research at the right level. You can switch at any time.</p>
+</div></header>
+
+<div class="picker" id="picker"><div class="wrap"><div class="levels" id="levels" role="group" aria-label="Choose your level"></div></div></div>
+
+<p class="prompt" id="prompt">↑ choose a level to begin</p>
+
+<main id="story" class="wrap">
+
+  <section><div class="blurb fade">
+    <img src="../assets/portrait.jpg" alt="Helen Horkan">
+    <div><p class="tag">Hello</p><h2 data-t="hello"></h2><p data-t="intro"></p></div>
+  </div></section>
+
+  <section><div class="split">
+    <div class="body"><p class="tag">The big picture</p><h2 data-t="treeTitle"></h2><p data-t="treeText"></p></div>
+    <div class="fig">
+      <svg id="tree" viewBox="0 0 600 330" role="img" aria-label="Simplified animal family tree with cnidarians highlighted."></svg>
+      <div class="cap">Simplified; comb jellies and placozoans are not shown.</div>
+    </div>
+  </div></section>
+
+  <section>
+    <p class="tag">Meet the animals</p><h2>My <em>study animals</em></h2>
+    <div class="animals" id="animals"></div>
+    <div class="micro">
+      <img src="../assets/micro-tentacles.jpg" alt="Confocal microscope image from my research">
+      <img src="../assets/micro-polyp.jpg" alt="Confocal microscope image from my research">
+      <img src="../assets/micro-column.jpg" alt="Confocal microscope image from my research">
+    </div>
+    <div class="micro-cap">Down the microscope: confocal images from my research.</div>
+  </section>
+
+  <section><div class="split rev">
+    <div class="fig"><canvas id="stem" height="380" aria-label="Animation: a stem cell in the centre divides, and its daughter cells move outward and become different cell types."></canvas>
+      <div class="cap" id="stemcap"></div></div>
+    <div class="body"><p class="tag">What I'm doing now</p><h2>Current <em>work</em></h2><p data-t="current"></p><p class="muted" data-t="stemText"></p></div>
+  </div></section>
+
+  <section><div class="split">
+    <div class="body"><p class="tag">What's next</p><h2 data-t="futureTitle"></h2><p data-t="future"></p></div>
+    <div class="fig"><canvas id="chimera" height="320" aria-label="Animation: two colonies of different species touch and fuse, and cells begin moving between them."></canvas>
+      <div class="cap">Schematic: colonies of two species fuse, and cells start to cross over.</div></div>
+  </div></section>
+
+  <section>
+    <p class="tag">My papers</p><h2>What I've <em>discovered</em></h2>
+    <div id="papersA"></div>
+    <div class="theme"><h3>Explore a real cell atlas<span>drag to spin</span></h3>
+      <div class="split"><div class="fig"><div class="umap-wrap"><canvas id="umap" aria-label="Interactive rotating 3D view of the Hydractinia cell atlas. Drag to rotate."></canvas><div id="umap-tip" class="umap-tip"></div><span class="umap-hint">drag to rotate · hover a cell</span></div></div>
+      <div class="body"><p data-t="atlasText"></p><div id="umap-legend" class="umap-legend"></div>
+        <p class="muted" style="font-size:14px">Explore all 195,300 cells on the <a href="https://cells.ucsc.edu/?ds=hydractinia">UCSC Cell Browser</a>.</p></div></div>
+    </div>
+    <div id="papersB"></div>
+  </section>
+
+  <section>
+    <p class="tag">Why it matters</p><h2 data-t="bigTitle"></h2>
+    <ul class="big" id="big"></ul>
+  </section>
+</main>
+
+<footer>More about me, my career and my open-source tools at <a href="../">horkanhr.github.io</a></footer>
+
+<script src="content.js"></script>
+<script>
+// Intent: render the chosen audience level from content.js, remember it in the URL hash, and run the figures.
+(function () {
+  const L = window.LEVELS, C = window.CONTENT, ids = L.map(l => l.id);
+  let level = null;
+
+  // Nearest-level fallback: try the level, then lower levels, then higher ones.
+  function pick(obj, lvl) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return obj;
+    const i = ids.indexOf(lvl);
+    for (let j = i; j >= 0; j--) if (obj[ids[j]] != null) return obj[ids[j]];
+    for (let j = i + 1; j < ids.length; j++) if (obj[ids[j]] != null) return obj[ids[j]];
+    return '';
+  }
+  const esc = s => s; // content is authored HTML (bold/italics allowed)
+
+  // Build the level buttons
+  const box = document.getElementById('levels');
+  L.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.id = l.id; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<span class="meter">${ids.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span><b>${l.label}</b><small>${l.sub}</small>`;
+    b.addEventListener('click', () => choose(l.id, true));
+    box.appendChild(b);
+  });
+
+  function paperCard(p, lvl) {
+    const expert = lvl === 'biologist' || lvl === 'specialist';
+    const head = expert ? p.title : pick(p.h, lvl);
+    const link = p.doi ? `<a href="https://doi.org/${p.doi}">doi:${p.doi}</a>` : (p.link ? `<a href="${p.link}">${p.linkText}</a>` : '');
+    const extra = pick(p.extra, lvl);
+    return `<article class="card fade">
+      <div class="hd">${head}</div>
+      ${expert ? '' : `<div class="real">Paper: ${p.title}</div>`}
+      <div class="lbl f">${lvl === 'kid' ? 'What we found' : 'What we found'}</div><p>${pick(p.f, lvl)}</p>
+      <div class="lbl m">${lvl === 'kid' ? 'Why it’s cool' : 'Why it matters'}</div><p>${pick(p.m, lvl)}</p>
+      ${extra ? `<p class="extra">${extra}</p>` : ''}
+      <div class="foot"><span class="cite">${p.cite}</span>${link}
+        <span class="pill me">${p.role}</span>${p.badge ? `<span class="pill">${p.badge}</span>` : ''}${p.status ? `<span class="pill st">${p.status}</span>` : ''}</div>
+    </article>`;
+  }
+
+  function renderThemes(themeIds, el, lvl) {
+    el.innerHTML = C.themes.filter(t => themeIds.includes(t.id)).map(t => {
+      const ps = C.papers.filter(p => p.theme === t.id);
+      return `<div class="theme"><h3>${pick(t.title, lvl)}<span>${ps.length} ${ps.length === 1 ? 'item' : 'items'}</span></h3><div class="cards">${ps.map(p => paperCard(p, lvl)).join('')}</div></div>`;
+    }).join('');
+  }
+
+  function render(lvl) {
+    document.body.className = 'lvl-' + lvl;
+    document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = esc(pick(C[el.dataset.t], lvl)); });
+    document.getElementById('animals').innerHTML = C.animals.map(a =>
+      `<div class="animal fade"><h3><i>${a.name}</i></h3><div class="common">${a.common}</div><p>${pick(a.text, lvl)}</p></div>`).join('');
+    renderThemes(['stem', 'maps'], document.getElementById('papersA'), lvl);
+    renderThemes(['sex', 'death'], document.getElementById('papersB'), lvl);
+    document.getElementById('big').innerHTML = pick(C.big, lvl).map(s => `<li class="fade">${s}</li>`).join('');
+    drawTree(lvl);
+    document.getElementById('stemcap').textContent = pick(C.stemCap, lvl);
+    Stem.setLevel(lvl);
+  }
+
+  function choose(id, scroll) {
+    if (!ids.includes(id)) return;
+    level = id;
+    box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id ? 'true' : 'false'));
+    document.getElementById('prompt').style.display = 'none';
+    const story = document.getElementById('story');
+    const first = !story.classList.contains('show');
+    story.classList.add('show');
+    render(id);
+    history.replaceState(null, '', '#' + id);
+    if (first) { window.dispatchEvent(new Event('resize')); treeIO.observe(document.getElementById('tree')); }  // size canvases and start the tree once visible
+    if (scroll) document.getElementById('picker').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Compact the picker once it sticks to the top
+  const picker = document.getElementById('picker');
+  const sentinel = document.createElement('div'); picker.before(sentinel);
+  new IntersectionObserver(([e]) => picker.classList.toggle('stuck', !e.isIntersecting)).observe(sentinel);
+
+  // ---------- Tree of life: everyday names for lay levels, proper group names for experts ----------
+  const TREES = {
+    simple: {
+      br: [['M8 100 H36'], ['M36 100 V40 H310'], ['M36 100 V160 H100'], ['M100 160 V100 H310', 'hi'], ['M100 160 V222 H180'],
+           ['M180 222 V180 H310'], ['M180 222 V266 H250'], ['M250 266 V244 H310'], ['M250 266 V292 H310']],
+      node: [100, 160],
+      tx: [[320, 46, 'Sponges'], [320, 100, 'Cnidarians', 'hi'], [320, 121, 'jellyfish, corals, sea anemones,', 'sm'], [320, 137, 'hydroids · my animals', 'sm'],
+           [320, 186, 'Insects, snails &amp; worms'], [320, 250, 'Starfish'], [320, 298, 'Humans &amp; vertebrates'],
+           [8, 196, '600+ million', 'gold'], [8, 211, 'years ago', 'gold'], [186, 240, 'Bilateria', 'sm', 'curious']]
+    },
+    expert: {
+      br: [['M8 103 H36'], ['M36 103 V36 H300'], ['M36 103 V170 H90'], ['M90 170 V111 H160', 'hi'], ['M160 111 V86 H300', 'hi'], ['M160 111 V136 H300', 'hi'],
+           ['M90 170 V229 H150'], ['M150 229 V190 H300'], ['M150 229 V268 H230'], ['M230 268 V244 H300'], ['M230 268 V292 H300']],
+      node: [90, 170],
+      tx: [[310, 42, 'Porifera'], [310, 84, 'Anthozoa', 'hi'], [310, 101, 'Nematostella', 'sm it'], [310, 134, 'Medusozoa', 'hi'], [310, 151, 'Hydractinia (Hydrozoa)', 'sm it'],
+           [310, 192, 'Protostomia'], [310, 209, 'arthropods, molluscs, annelids …', 'sm'], [310, 250, 'Echinodermata'], [310, 298, 'Chordata'],
+           [166, 126, 'Cnidaria', 'sm'], [156, 238, 'Bilateria', 'sm'], [236, 272, 'Deuterostomia', 'sm'],
+           [8, 200, '600+ Mya', 'gold']]
+    }
+  };
+  function drawTree(lvl) {
+    const svg = document.getElementById('tree'), t = (lvl === 'biologist' || lvl === 'specialist') ? TREES.expert : TREES.simple;
+    const showFrom = { curious: 2 };
+    svg.innerHTML = t.br.map(([d, c]) => `<path class="br ${c || ''}" pathLength="1" d="${d}"/>`).join('') +
+      `<circle class="node" cx="${t.node[0]}" cy="${t.node[1]}" r="6"/>` +
+      t.tx.filter(x => !x[4] || ids.indexOf(lvl) >= showFrom[x[4]]).map(([x, y, w, c]) => `<text x="${x}" y="${y}" class="${c || ''}">${w}</text>`).join('');
+    svg.setAttribute('aria-label', t === TREES.expert
+      ? 'Animal phylogeny: Porifera; Cnidaria (Anthozoa including Nematostella, Medusozoa including Hydractinia) as sister to Bilateria (Protostomia; Deuterostomia: Echinodermata, Chordata).'
+      : 'Simplified animal family tree: sponges, cnidarians, and bilaterians (insects, snails and worms; starfish; humans and other vertebrates). Cnidarians are highlighted.');
+    if (svg.classList.contains('go')) { svg.classList.remove('go'); void svg.getBoundingClientRect(); requestAnimationFrame(() => svg.classList.add('go')); }
+  }
+
+  // Draw the tree when it scrolls into view
+  const treeIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); treeIO.disconnect(); } }), { threshold: .25 });
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Stem cell animation: one i-cell in the middle, daughters drift out and specialise ----------
+  // Level differences: kids/beginners get a slower pace and a clickable centre cell; science fans and up see
+  // self-renewal (daughters that stay stem cells); biologists/specialists also see committed progenitors before
+  // somatic fates, with germ cells induced from i-cells without that stage.
+  const Stem = (function () {
+    const cv = document.getElementById('stem'), ctx = cv.getContext('2d');
+    const COLORS = ['#E79AA6', '#DFC684', '#B49AD8', '#8FC1B5', '#F0B37E'];
+    const CFG = {
+      kid:        { every: 1500, hint: 'Tap the master cell!', renew: false, prog: false },
+      beginner:   { every: 1000, hint: 'Click the stem cell to make it divide', renew: false, prog: false },
+      curious:    { every: 700,  hint: '', renew: true, prog: false },
+      biologist:  { every: 700,  hint: '', renew: true, prog: true },
+      specialist: { every: 700,  hint: '', renew: true, prog: true }
+    };
+    let W = 0, H = 380, labels = [], cells = [], rings = [], last = 0, k = 0, cfg = CFG.kid, label = '';
+    function size() { const d = devicePixelRatio || 1, r = cv.getBoundingClientRect(); if (!r.width) return; W = r.width; cv.width = W * d; cv.height = H * d; cv.style.height = H + 'px'; ctx.setTransform(d, 0, 0, d, 0, 0); }
+    addEventListener('resize', size);
+    const ang = i => -Math.PI / 2 + i * 2 * Math.PI / 5;
+    function spawn(now) {
+      if (cfg.renew && k % 4 === 3) {           // self-renewal: a daughter that stays a stem cell near the centre
+        k++; const a = Math.random() * 6.283;
+        cells.push({ type: -1, a, R: 46 + Math.random() * 22, born: now, wob: 0 });
+        return;
+      }
+      const type = k++ % 5, a = ang(type % 5) + (Math.random() - .5) * .55, R = Math.min(W, H) * (.2 + Math.random() * .16);
+      cells.push({ type: type % 5, a, R, born: now, wob: Math.random() * 6 });
+    }
+    function shape(c, x, y, s, al) {
+      const col = COLORS[c.type];
+      ctx.globalAlpha = al; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.4;
+      switch (c.type) {
+        case 0: // nerve cell: body with branching processes
+          ctx.beginPath(); ctx.arc(x, y, 4 * s, 0, 7); ctx.fill();
+          for (let i = 0; i < 5; i++) { const q = c.wob + i * 1.26; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(q) * 13 * s, y + Math.sin(q) * 13 * s); ctx.lineTo(x + Math.cos(q + .4) * 18 * s, y + Math.sin(q + .4) * 18 * s); ctx.stroke(); }
+          break;
+        case 1: // stinging cell: oval capsule with coiled thread
+          ctx.beginPath(); ctx.ellipse(x, y, 5 * s, 8 * s, c.wob, 0, 7); ctx.stroke();
+          ctx.beginPath(); for (let i = 0; i < 18; i++) { const q = i * .7; ctx.lineTo(x + Math.cos(q) * (1 + i * .18) * s, y + Math.sin(q) * (1 + i * .18) * s); } ctx.stroke();
+          break;
+        case 2: // gland cell: round with secretory granules
+          ctx.beginPath(); ctx.arc(x, y, 8 * s, 0, 7); ctx.stroke();
+          for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(x + Math.cos(i + c.wob) * 4 * s, y + Math.sin(i + c.wob) * 4 * s, 1.4 * s, 0, 7); ctx.fill(); }
+          break;
+        case 3: // skin / epithelial cell: column with nucleus
+          ctx.beginPath(); ctx.roundRect(x - 5 * s, y - 9 * s, 10 * s, 18 * s, 3 * s); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, y + 3 * s, 2.4 * s, 0, 7); ctx.fill();
+          break;
+        case 4: // germ cell / egg: large round with big nucleus
+          ctx.beginPath(); ctx.arc(x, y, 10 * s, 0, 7); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x + 2 * s, y - 1 * s, 4 * s, 0, 7); ctx.fill();
+          break;
+      }
+      ctx.globalAlpha = 1;
+    }
+    function miniStem(x, y, al) {               // small stem cell: cream core with a rose halo
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 12);
+      g.addColorStop(0, 'rgba(233,223,201,.95)'); g.addColorStop(.5, 'rgba(231,154,166,.5)'); g.addColorStop(1, 'rgba(168,59,80,0)');
+      ctx.globalAlpha = al; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 12, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    }
+    function frame(now) {
+      if (W) {
+        ctx.clearRect(0, 0, W, H);
+        const cx = W / 2, cy = H / 2;
+        // fate labels around the edge
+        ctx.font = '14px Optima, "Gill Sans", Helvetica, sans-serif';
+        labels.forEach((l, i) => { const a = ang(i), r = Math.min(W, H) * .44, c = Math.cos(a);
+          ctx.textAlign = Math.abs(c) < .3 ? 'center' : (c > 0 ? 'right' : 'left');
+          const x = Math.abs(c) < .3 ? cx : (c > 0 ? W - 8 : 8);
+          ctx.fillStyle = COLORS[i]; ctx.globalAlpha = .95; ctx.fillText(l, x, cy + Math.sin(a) * r + (Math.sin(a) < 0 ? -6 : 18)); });
+        ctx.textAlign = 'center'; ctx.globalAlpha = 1;
+        if (!reduce && now - last > cfg.every) { spawn(now); last = now; }
+        cells = cells.filter(c => now - c.born < 7000);
+        cells.forEach(c => {
+          const age = (now - c.born) / 1000, p = Math.min(1, age / 2.2), e = 1 - Math.pow(1 - p, 3);
+          const x = cx + Math.cos(c.a) * c.R * e, y = cy + Math.sin(c.a) * c.R * e;
+          const fade = age > 5.8 ? Math.max(0, 1 - (age - 5.8) / 1.2) : 1;
+          if (c.type === -1) { miniStem(x, y, fade); return; }
+          const progStage = cfg.prog && c.type !== 4;        // germ cells skip the progenitor stage
+          if (progStage) {
+            // travelling dot → committed progenitor (coloured ring) → specialised cell
+            const toRing = Math.min(1, Math.max(0, (p - .35) / .25)), toFate = Math.min(1, Math.max(0, (age - 2.4) / .9));
+            if (toRing < 1) { ctx.globalAlpha = (1 - toRing) * fade; ctx.fillStyle = '#E9DFC9'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); }
+            ctx.globalAlpha = toRing * (1 - toFate) * fade; ctx.strokeStyle = COLORS[c.type]; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.stroke();
+            ctx.fillStyle = '#E9DFC9'; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 7); ctx.fill();
+            shape(c, x, y, 1.25, toFate * fade);
+          } else {
+            if (p < 1) { ctx.globalAlpha = (1 - p) * fade; ctx.fillStyle = '#E9DFC9'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); }
+            shape(c, x, y, 1.25, p * fade);
+          }
+        });
+        // click ripples
+        rings = rings.filter(r => now - r < 700);
+        rings.forEach(r => { const q = (now - r) / 700; ctx.globalAlpha = 1 - q; ctx.strokeStyle = '#DFC684'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, 16 + q * 40, 0, 7); ctx.stroke(); });
+        ctx.globalAlpha = 1;
+        // central stem cell, pulsing (brief squeeze just after each division)
+        const since = now - last, squeeze = since < 250 ? 1 - .12 * Math.sin(since / 250 * Math.PI) : 1;
+        const pulse = (1 + .08 * Math.sin(now / 300)) * squeeze;
+        const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 34 * pulse);
+        g.addColorStop(0, 'rgba(233,223,201,.95)'); g.addColorStop(.45, 'rgba(231,154,166,.55)'); g.addColorStop(1, 'rgba(168,59,80,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 34 * pulse, 0, 7); ctx.fill();
+        ctx.fillStyle = '#E9DFC9'; ctx.beginPath(); ctx.arc(cx, cy, 11 * pulse, 0, 7); ctx.fill();
+        ctx.font = 'italic 13px Georgia, serif'; ctx.fillStyle = '#E9DFC9'; ctx.fillText(label, cx, cy + 50);
+        if (cfg.hint) { ctx.font = '13px "Avenir Next", Nunito, Helvetica, sans-serif'; ctx.fillStyle = '#DFC684'; ctx.globalAlpha = .6 + .4 * Math.sin(now / 400); ctx.fillText(cfg.hint, cx, H - 10); ctx.globalAlpha = 1; }
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    // Clicking or tapping the centre makes the stem cell divide straight away
+    function hitCentre(ev) { const r = cv.getBoundingClientRect(); return Math.hypot(ev.clientX - r.left - W / 2, ev.clientY - r.top - H / 2) < 48; }
+    cv.addEventListener('click', ev => { if (!hitCentre(ev)) return; const now = performance.now(); spawn(now); spawn(now); rings.push(now); last = now; if (reduce) frame(now); });
+    cv.addEventListener('mousemove', ev => { cv.style.cursor = hitCentre(ev) ? 'pointer' : 'default'; });
+    if (reduce) { // static: one cell of each type in place
+      setTimeout(() => { size(); for (let i = 0; i < 5; i++) cells.push({ type: i, a: ang(i), R: Math.min(W, H) * .32, born: performance.now() - 3500, wob: 1 }); frame(performance.now()); }, 0);
+    } else requestAnimationFrame(frame);
+    return { setLevel(lvl) { cfg = CFG[lvl] || CFG.kid; labels = pick(C.stemTypes, lvl); label = pick(C.stemLabel, lvl); cells = []; size(); if (reduce) frame(performance.now()); } };
+  })();
+
+  // ---------- Chimera animation: two colonies meet, fuse and exchange cells ----------
+  (function () {
+    const cv = document.getElementById('chimera'), ctx = cv.getContext('2d');
+    const A = '#E79AA6', B = '#DFC684', N = 46, LOOP = 16000;
+    let W = 0, H = 320, cells = [];
+    function size() { const d = devicePixelRatio || 1, r = cv.getBoundingClientRect(); if (!r.width) return; W = r.width; cv.width = W * d; cv.height = H * d; cv.style.height = H + 'px'; ctx.setTransform(d, 0, 0, d, 0, 0); seed(); }
+    function seed() {
+      cells = [];
+      for (let i = 0; i < N * 2; i++) {
+        const side = i < N ? 0 : 1;
+        cells.push({ side, u: Math.random(), v: Math.random(), cross: Math.random() < .28, delay: Math.random(), ph: Math.random() * 6 });
+      }
+    }
+    addEventListener('resize', size);
+    function frame(now) {
+      if (W) {
+        const t = reduce ? 9000 : (now % LOOP);
+        ctx.clearRect(0, 0, W, H);
+        const gap = Math.max(0, 1 - t / 4000);                   // colonies close the gap over 4 s
+        const ex = Math.min(1, Math.max(0, (t - 5000) / 8000));  // exchange from 5 s to 13 s
+        const fadeAll = t > 14500 ? Math.max(0, 1 - (t - 14500) / 1500) : Math.min(1, t / 600);
+        const cy = H * .46, rw = W * .26, rh = H * .3, off = rw * .92 + gap * W * .1;
+        const xA = W / 2 - off, xB = W / 2 + off;
+        // colony mats
+        [[xA, A], [xB, B]].forEach(([x, col]) => {
+          const g = ctx.createRadialGradient(x, cy, 0, x, cy, rw);
+          g.addColorStop(0, col + '33'); g.addColorStop(1, col + '00');
+          ctx.globalAlpha = fadeAll; ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, cy, rw, rh, 0, 0, 7); ctx.fill();
+          ctx.strokeStyle = col + '66'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.ellipse(x, cy, rw * .95, rh * .95, 0, 0, 7); ctx.stroke();
+        });
+        // fusion zone glow
+        if (gap === 0) { ctx.globalAlpha = fadeAll * Math.min(1, (t - 4000) / 1000) * .6; const g = ctx.createRadialGradient(W / 2, cy, 0, W / 2, cy, rh); g.addColorStop(0, 'rgba(233,223,201,.35)'); g.addColorStop(1, 'rgba(233,223,201,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(W / 2, cy, rh, 0, 7); ctx.fill(); }
+        // cells
+        cells.forEach(c => {
+          const home = c.side ? xB : xA, other = c.side ? xA : xB;
+          const ang = c.u * 6.283, rr = Math.sqrt(c.v) * .85;
+          let x = home + Math.cos(ang) * rw * rr, y = cy + Math.sin(ang) * rh * rr;
+          if (c.cross) {
+            const p = Math.min(1, Math.max(0, (ex - c.delay * .6) / .4)), e = p * p * (3 - 2 * p);
+            const tx = other + Math.cos(ang + 1) * rw * rr * .8, ty = cy + Math.sin(ang + 1) * rh * rr * .8;
+            x += (tx - x) * e; y += (ty - y) * e;
+          }
+          x += Math.sin(now / 900 + c.ph) * 2; y += Math.cos(now / 1100 + c.ph) * 2;
+          ctx.globalAlpha = fadeAll; ctx.fillStyle = c.side ? B : A;
+          ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 7); ctx.fill();
+        });
+        // labels
+        ctx.globalAlpha = fadeAll; ctx.font = 'italic 15px Georgia, serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = A; ctx.fillText(C.chimeraLabels.a, xA, cy + rh + 30);
+        ctx.fillStyle = B; ctx.fillText(C.chimeraLabels.b, xB, cy + rh + 30);
+        ctx.globalAlpha = 1;
+      }
+      if (!reduce) requestAnimationFrame(frame);
+    }
+    size(); if (reduce) { addEventListener('resize', () => frame(0)); frame(0); } else requestAnimationFrame(frame);
+  })();
+
+  // Start from the URL hash if present (e.g. index.html#kid)
+  const h = location.hash.slice(1);
+  if (ids.includes(h)) choose(h, false);
+})();
+</script>
+<script src="../assets/umap.js"></script>
+<script src="../assets/umap-viewer.js"></script>
+</body>
+</html>

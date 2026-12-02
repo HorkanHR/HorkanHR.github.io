@@ -34,8 +34,8 @@ nav{position:sticky;top:0;z-index:5;background:rgba(14,10,12,.85);backdrop-filte
 nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:16px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 nav .brand{font-family:var(--mono);font-size:14px;color:var(--goldLt);border:0}
 nav .brand span{color:var(--roseLt)}
-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:0;padding:0}
-nav ul a{font-family:var(--optima);text-transform:uppercase;letter-spacing:2.4px;font-size:11px;color:var(--muted);border:0}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 17px;margin:0;padding:0}
+nav ul a{font-family:var(--optima);text-transform:uppercase;letter-spacing:2px;font-size:11px;color:var(--muted);border:0}
 nav ul a:hover{color:var(--roseLt)}
 
 /* Section scaffolding */
@@ -320,3 +320,21 @@ section::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
 #why{background:linear-gradient(180deg,rgba(60,24,80,.16),rgba(60,24,80,.05) 75%,transparent)}
 #me{background:linear-gradient(180deg,rgba(26,18,22,.7),rgba(26,18,22,.3) 80%,transparent)}
 .hero + .colony, .colony{position:relative;z-index:1}
+
+/* "Science for everyone" banner at the top of the homepage, linking to /science/ levels */
+.explain-bar{background:linear-gradient(90deg,rgba(168,59,80,.22),rgba(168,59,80,.06) 55%,rgba(194,162,74,.12));border-bottom:1px solid #3a1e28}
+.explain-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px 32px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.explain-bar p{margin:0}
+.eb-tag{font-family:var(--optima);text-transform:uppercase;letter-spacing:3px;font-size:10.5px;color:var(--roseTag)}
+.eb-head{font-family:var(--didot);font-style:italic;font-size:24px;line-height:1.25;margin-top:2px!important}
+.eb-head a{color:var(--text);border:0}
+.eb-head em{color:var(--roseLt);text-shadow:0 0 12px var(--roseGlow)}
+.eb-head a:hover em{color:var(--goldLt)}
+.eb-sub{font-size:14px;color:var(--muted);margin-top:2px!important}
+.eb-levels{display:flex;flex-wrap:wrap;gap:8px}
+.eb-levels a{font-family:var(--optima);font-size:13px;color:var(--text);background:var(--card);border:1px solid #3a2830;border-radius:16px;padding:6px 13px;
+  display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,transform .2s}
+.eb-levels a:hover{border-color:var(--roseLt);color:var(--goldLt);transform:translateY(-1px)}
+/* tiny level meter in each chip: more bars = more technical */
+.eb-levels i{display:inline-block;width:18px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--roseLt) var(--f),#3a2830 var(--f))}
+.eb-levels .m1{--f:20%}.eb-levels .m2{--f:40%}.eb-levels .m3{--f:60%}.eb-levels .m4{--f:80%}.eb-levels .m5{--f:100%}
