@@ -38,8 +38,8 @@ window.CONTENT = {
     specialist: "Phylogenetic position"
   },
   treeText: {
-    kid: "All animals are part of one giant family tree. My animals are on the pink branch. They split off from our side of the family a very, very long time ago, before there were any dinosaurs, fish or even worms. That means they can tell us about the very first animals!",
-    beginner: "All animals are related. Cnidarians (pink) branched off from the group that includes insects, worms and humans more than 600 million years ago. Because they are our distant cousins, comparing them with us shows which features are ancient and shared by all animals, and which evolved later.",
+    kid: "All animals are part of one giant family tree. My animals are on the thick, glowing pink branch, labelled Cnidarians. They split off from our side of the family a very, very long time ago, before there were any dinosaurs, fish or even worms. That means they can tell us about the very first animals!",
+    beginner: "All animals are related. Cnidarians (the highlighted branch) branched off from the group that includes insects, worms and humans more than 600 million years ago. Because they are our distant cousins, comparing them with us shows which features are ancient and shared by all animals, and which evolved later.",
     curious: "Cnidarians are the sister group to bilaterians, the huge group of animals with a left and right side, from flies to humans. Comparing the two tells us what the common ancestor of most animals probably had, including its stem cells, cell types and genes.",
     biologist: "Cnidaria is the sister group to Bilateria. Comparisons across this split help reconstruct the ancestral cell type repertoire and stem cell systems of the cnidarian–bilaterian ancestor.",
     specialist: "Cnidaria–Bilateria comparisons constrain the ancestral state for cell types, stem cell programmes and gene regulatory toolkits. Within Cnidaria, Hydractinia (Hydrozoa, Medusozoa) and Nematostella (Anthozoa) span the deepest internal split."

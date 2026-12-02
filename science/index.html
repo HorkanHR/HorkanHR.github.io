@@ -26,8 +26,8 @@
   --mono:"SF Mono",Menlo,Consolas,monospace;
   --round:"Avenir Next",Nunito,"Segoe UI",Helvetica,Arial,sans-serif;
   --bg:#0E0A0C;--panel:#140F12;--card:#1A1216;--line:#2a1c22;
-  --text:#E9DFC9;--muted:#B8AC94;--faint:#7d7268;
-  --rose:#A83B50;--roseLt:#E79AA6;--roseTag:#C25468;--gold:#C2A24A;--goldLt:#DFC684;
+  --text:#E9DFC9;--muted:#B8AC94;--faint:#897F76;
+  --rose:#A83B50;--roseLt:#E79AA6;--roseTag:#C66073;--gold:#C2A24A;--goldLt:#DFC684;
   --roseGlow:rgba(168,59,80,.7);
 }
 *{box-sizing:border-box}
@@ -40,7 +40,11 @@ a:hover{color:var(--goldLt);border-bottom-color:var(--goldLt)}
 @media (min-width:1500px){html{zoom:1.1}}
 @media (min-width:1800px){html{zoom:1.25}}
 .tag{font-family:var(--optima);text-transform:uppercase;letter-spacing:3px;font-size:11px;color:var(--roseTag);margin:0 0 12px}
-h1,h2,h3{font-family:var(--didot);font-style:italic;font-weight:400;margin:0}
+h1,h2,h3,h4{font-family:var(--didot);font-style:italic;font-weight:400;margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--goldLt);outline-offset:3px}
+.divide{font-family:var(--optima);font-size:13px;color:var(--text);background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:6px 14px;cursor:pointer;margin-top:10px}
+.divide:hover{color:var(--goldLt);border-color:var(--goldLt)}
 h1 em,h2 em{color:var(--roseLt);text-shadow:0 0 14px var(--roseGlow)}
 
 /* Top bar */
@@ -174,6 +178,7 @@ body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
 
 <div class="picker" id="picker"><div class="wrap"><div class="levels" id="levels" role="group" aria-label="Choose your level"></div></div></div>
 
+<p class="sr-only" id="sr-status" aria-live="polite"></p>
 <p class="prompt" id="prompt">↑ choose a level to begin</p>
 
 <main id="story" class="wrap">
@@ -195,30 +200,30 @@ body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
     <p class="tag">Meet the animals</p><h2>My <em>study animals</em></h2>
     <div class="animals" id="animals"></div>
     <div class="micro">
-      <img src="../assets/micro-tentacles.jpg" alt="Confocal microscope image from my research">
-      <img src="../assets/micro-polyp.jpg" alt="Confocal microscope image from my research">
-      <img src="../assets/micro-column.jpg" alt="Confocal microscope image from my research">
+      <img src="../assets/micro-tentacles.jpg" alt="">
+      <img src="../assets/micro-polyp.jpg" alt="">
+      <img src="../assets/micro-column.jpg" alt="">
     </div>
     <div class="micro-cap">Down the microscope: confocal images from my research.</div>
   </section>
 
   <section><div class="split rev">
-    <div class="fig"><canvas id="stem" height="380" aria-label="Animation: a stem cell in the centre divides, and its daughter cells move outward and become different cell types."></canvas>
-      <div class="cap" id="stemcap"></div></div>
+    <div class="fig"><canvas id="stem" height="380" role="img" aria-label="Animation: a stem cell in the centre divides, and its daughter cells move outward and become different cell types."></canvas>
+      <div class="cap" id="stemcap"></div><button type="button" class="divide" id="stem-divide">Make the stem cell divide</button></div>
     <div class="body"><p class="tag">What I'm doing now</p><h2>Current <em>work</em></h2><p data-t="current"></p><p class="muted" data-t="stemText"></p></div>
   </div></section>
 
   <section><div class="split">
     <div class="body"><p class="tag">What's next</p><h2 data-t="futureTitle"></h2><p data-t="future"></p></div>
-    <div class="fig"><canvas id="chimera" height="320" aria-label="Animation: two colonies of different species touch and fuse, and cells begin moving between them."></canvas>
+    <div class="fig"><canvas id="chimera" height="320" role="img" aria-label="Animation: two colonies of different species touch and fuse, and cells begin moving between them."></canvas>
       <div class="cap">Schematic: colonies of two species fuse, and cells start to cross over.</div></div>
   </div></section>
 
   <section>
     <p class="tag">My papers</p><h2>What I've <em>discovered</em></h2>
     <div id="papersA"></div>
-    <div class="theme"><h3>Explore a real cell atlas<span>drag to spin</span></h3>
-      <div class="split"><div class="fig"><div class="umap-wrap"><canvas id="umap" aria-label="Interactive rotating 3D view of the Hydractinia cell atlas. Drag to rotate."></canvas><div id="umap-tip" class="umap-tip"></div><span class="umap-hint">drag to rotate · hover a cell</span></div></div>
+    <div class="theme"><h3>Explore a real cell atlas<span aria-hidden="true">drag to spin</span></h3>
+      <div class="split"><div class="fig"><div class="umap-wrap"><canvas id="umap" role="img" aria-label="Rotating 3D view of the Hydractinia cell atlas: about 7,000 real cells grouped into 9 cell types, which are listed next to it."></canvas><div id="umap-tip" class="umap-tip"></div><span class="umap-hint">drag to rotate · hover a cell</span></div></div>
       <div class="body"><p data-t="atlasText"></p><div id="umap-legend" class="umap-legend"></div>
         <p class="muted" style="font-size:14px">Explore all 195,300 cells on the <a href="https://cells.ucsc.edu/?ds=hydractinia">UCSC Cell Browser</a>.</p></div></div>
     </div>
@@ -255,7 +260,7 @@ body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
   L.forEach((l, i) => {
     const b = document.createElement('button');
     b.type = 'button'; b.dataset.id = l.id; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `<span class="meter">${ids.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span><b>${l.label}</b><small>${l.sub}</small>`;
+    b.innerHTML = `<span class="meter" aria-hidden="true">${ids.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span><b>${l.label}</b><small>${l.sub}</small><span class="sr-only">, level ${i + 1} of ${L.length}</span>`;
     b.addEventListener('click', () => choose(l.id, true));
     box.appendChild(b);
   });
@@ -266,7 +271,7 @@ body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
     const link = p.doi ? `<a href="https://doi.org/${p.doi}">doi:${p.doi}</a>` : (p.link ? `<a href="${p.link}">${p.linkText}</a>` : '');
     const extra = pick(p.extra, lvl);
     return `<article class="card fade">
-      <div class="hd">${head}</div>
+      <h4 class="hd">${head}</h4>
       ${expert ? '' : `<div class="real">Paper: ${p.title}</div>`}
       <div class="lbl f">${lvl === 'kid' ? 'What we found' : 'What we found'}</div><p>${pick(p.f, lvl)}</p>
       <div class="lbl m">${lvl === 'kid' ? 'Why it’s cool' : 'Why it matters'}</div><p>${pick(p.m, lvl)}</p>
@@ -279,7 +284,7 @@ body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
   function renderThemes(themeIds, el, lvl) {
     el.innerHTML = C.themes.filter(t => themeIds.includes(t.id)).map(t => {
       const ps = C.papers.filter(p => p.theme === t.id);
-      return `<div class="theme"><h3>${pick(t.title, lvl)}<span>${ps.length} ${ps.length === 1 ? 'item' : 'items'}</span></h3><div class="cards">${ps.map(p => paperCard(p, lvl)).join('')}</div></div>`;
+      return `<div class="theme"><h3>${pick(t.title, lvl)}<span aria-hidden="true">${ps.length} ${ps.length === 1 ? 'item' : 'items'}</span></h3><div class="cards">${ps.map(p => paperCard(p, lvl)).join('')}</div></div>`;
     }).join('');
   }
 
@@ -306,6 +311,8 @@ body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
     story.classList.add('show');
     render(id);
     history.replaceState(null, '', '#' + id);
+    const lv = L.find(l => l.id === id);
+    document.getElementById('sr-status').textContent = 'Now showing the ' + lv.label + ' version. ' + lv.sub + '.';
     if (first) { window.dispatchEvent(new Event('resize')); treeIO.observe(document.getElementById('tree')); }  // size canvases and start the tree once visible
     if (scroll) document.getElementById('picker').scrollIntoView({ behavior: 'smooth' });
   }
@@ -460,12 +467,14 @@ body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
     }
     // Clicking or tapping the centre makes the stem cell divide straight away
     function hitCentre(ev) { const r = cv.getBoundingClientRect(); return Math.hypot(ev.clientX - r.left - W / 2, ev.clientY - r.top - H / 2) < 48; }
-    cv.addEventListener('click', ev => { if (!hitCentre(ev)) return; const now = performance.now(); spawn(now); spawn(now); rings.push(now); last = now; if (reduce) frame(now); });
+    function divide() { const now = performance.now(); spawn(now); spawn(now); rings.push(now); last = now; if (reduce) frame(now); }
+    cv.addEventListener('click', ev => { if (hitCentre(ev)) divide(); });
+    document.getElementById('stem-divide').addEventListener('click', divide);
     cv.addEventListener('mousemove', ev => { cv.style.cursor = hitCentre(ev) ? 'pointer' : 'default'; });
     if (reduce) { // static: one cell of each type in place
       setTimeout(() => { size(); for (let i = 0; i < 5; i++) cells.push({ type: i, a: ang(i), R: Math.min(W, H) * .32, born: performance.now() - 3500, wob: 1 }); frame(performance.now()); }, 0);
     } else requestAnimationFrame(frame);
-    return { setLevel(lvl) { cfg = CFG[lvl] || CFG.kid; labels = pick(C.stemTypes, lvl); label = pick(C.stemLabel, lvl); cells = []; size(); if (reduce) frame(performance.now()); } };
+    return { setLevel(lvl) { document.getElementById('stem-divide').textContent = lvl === 'kid' ? 'Make the master cell divide' : 'Make the stem cell divide'; cfg = CFG[lvl] || CFG.kid; labels = pick(C.stemTypes, lvl); label = pick(C.stemLabel, lvl); cells = []; size(); if (reduce) frame(performance.now()); } };
   })();
 
   // ---------- Chimera animation: two colonies meet, fuse and exchange cells ----------
@@ -530,7 +539,7 @@ body.lvl-kid .real, body.lvl-kid .card .foot .cite{display:none}
   if (ids.includes(h)) choose(h, false);
 })();
 </script>
-<script src="../assets/umap.js"></script>
+<script src="../assets/umap.js?v=3"></script>
 <script src="../assets/umap-viewer.js"></script>
 </body>
 </html>
